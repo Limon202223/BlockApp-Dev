@@ -34,8 +34,7 @@
                     HorizontalAlignment="Center"
                     Visibility="Collapsed"
                     Background="#1a1a1a"
-                    Padding="40"
-                    CornerRadius="10">
+                    Margin="40">
             <TextBlock Text="Parola Girin" 
                        FontSize="30" 
                        Foreground="White"
