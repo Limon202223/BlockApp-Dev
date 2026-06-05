@@ -1,0 +1,61 @@
+<Window x:Class="BlockApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="BlockApp" 
+        WindowState="Maximized"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        KeyDown="Window_KeyDown">
+    <Grid Background="#C8000000">
+        <!-- Yasak İşareti -->
+        <StackPanel x:Name="ProhibitionStackPanel" 
+                    VerticalAlignment="Center" 
+                    HorizontalAlignment="Center"
+                    MouseDown="ProhibitionIcon_MouseDown"
+                    Cursor="Hand">
+            <TextBlock FontSize="200" 
+                       Foreground="Red" 
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"
+                       Text="⛔"
+                       Margin="0,20,0,20"/>
+            <TextBlock Text="Erişim Engellendi" 
+                       FontSize="40" 
+                       Foreground="White"
+                       HorizontalAlignment="Center"
+                       FontWeight="Bold"/>
+        </StackPanel>
+
+        <!-- Parola Giriş Paneli -->
+        <StackPanel x:Name="PasswordPanel" 
+                    VerticalAlignment="Center" 
+                    HorizontalAlignment="Center"
+                    Visibility="Collapsed"
+                    Background="#1a1a1a"
+                    Padding="40"
+                    CornerRadius="10">
+            <TextBlock Text="Parola Girin" 
+                       FontSize="30" 
+                       Foreground="White"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,20"
+                       FontWeight="Bold"/>
+            <TextBlock x:Name="PasswordDisplay" 
+                       FontSize="35" 
+                       Foreground="#00FF00"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,20"
+                       MinWidth="200"
+                       Text=""
+                       TextAlignment="Center"
+                       FontWeight="Bold"/>
+            <TextBlock Text="Klavyede sayıları girin" 
+                       FontSize="14" 
+                       Foreground="#888888"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,10"/>
+        </StackPanel>
+    </Grid>
+</Window>
