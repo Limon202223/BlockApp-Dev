@@ -2,6 +2,7 @@ using System;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Threading;
 
 namespace BlockApp
 {
@@ -12,6 +13,8 @@ namespace BlockApp
         private const string CORRECT_PASSWORD = "1234";
         private bool isPasswordMode = false;
         private System.Timers.Timer? resetTimer;
+        private DispatcherTimer? countdownTimer;
+        private int countdownSeconds = 25;
 
         public MainWindow()
         {
@@ -88,6 +91,9 @@ namespace BlockApp
                 ProhibitionStackPanel.Visibility = Visibility.Collapsed;
                 if (resetTimer != null)
                     resetTimer.Stop();
+                
+                // Geri saymayı başlat
+                StartCountdown();
             }
             else
             {
@@ -105,6 +111,45 @@ namespace BlockApp
             }
         }
 
+        private void StartCountdown()
+        {
+            countdownSeconds = 25;
+            countdownTimer = new DispatcherTimer();
+            countdownTimer.Interval = TimeSpan.FromSeconds(1);
+            countdownTimer.Tick += CountdownTimer_Tick;
+            countdownTimer.Start();
+        }
+
+        private void CountdownTimer_Tick(object? sender, EventArgs e)
+        {
+            countdownSeconds--;
+
+            if (countdownSeconds <= 0)
+            {
+                countdownTimer?.Stop();
+                PlayErrorSound();
+                ResetToProhibition();
+            }
+        }
+
+        private void PlayErrorSound()
+        {
+            try
+            {
+                System.Media.SystemSounds.Beep.Play();
+            }
+            catch { }
+        }
+
+        private void ResetToProhibition()
+        {
+            isPasswordMode = false;
+            passwordInput = "";
+            PasswordPanel.Visibility = Visibility.Collapsed;
+            ProhibitionStackPanel.Visibility = Visibility.Visible;
+            PasswordDisplay.Text = "";
+        }
+
         private void UpdatePasswordDisplay()
         {
             PasswordDisplay.Text = new string('●', passwordInput.Length);
@@ -114,12 +159,14 @@ namespace BlockApp
         {
             if (passwordInput == CORRECT_PASSWORD)
             {
+                countdownTimer?.Stop();
                 this.Close();
             }
             else
             {
                 passwordInput = "";
                 PasswordDisplay.Text = "";
+                PlayErrorSound();
                 MessageBox.Show("Parola yanlış!", "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
